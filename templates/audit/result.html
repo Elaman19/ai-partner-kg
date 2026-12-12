@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t "audit.result_title" %} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container">
+    <span class="eyebrow">{% t "nav.audit" %}</span>
+    <h1>{% t "audit.result_title" %}</h1>
+    <div class="grid grid--4 stats">
+      <div class="card stat stat--accent"><div class="stat__value">{{ result.score }}%</div><div class="stat__label">{% t "audit.score" %}</div></div>
+      <div class="card stat"><div class="stat__value">~{{ result.lost_leads_month }}</div><div class="stat__label">{% t "audit.lost_leads" %}</div></div>
+      <div class="card stat"><div class="stat__value">~{{ result.hours_week }}</div><div class="stat__label">{% t "audit.hours_total" %}</div></div>
+      <div class="card stat"><div class="stat__value">~{{ result.hours_saved }}</div><div class="stat__label">{% t "audit.hours_saved" %}</div></div>
+    </div>
+    <p class="muted small">{% t "audit.method" %}</p>
+
+    <div class="two-col mt">
+      <div>
+        <h2>{% t "audit.recommended" %}</h2>
+        <div class="stack">
+          {% for s in recommended %}
+          <a class="card card--link card--row" href="{% url 'core:service' s.slug %}">
+            <div class="card__icon">{{ s.icon }}</div>
+            <div><h3>{{ s.title|tr }}</h3><p>{{ s.short|tr }}</p></div>
+          </a>
+          {% endfor %}
+        </div>
+      </div>
+      <div>
+        <h2>{% t "audit.ai_plan" %}</h2>
+        <div class="card ai-plan" data-ai-plan data-url="{% url 'audit:plan' %}" data-csrf="{{ csrf_token }}" data-error="{% t 'chat.error' %}">
+          <p class="muted" data-ai-plan-loading><span class="dots"></span> {% t "audit.ai_loading" %}</p>
+          <div class="ai-plan__text" data-ai-plan-text></div>
+        </div>
+        <div class="hero__actions">
+          <a class="btn" href="#lead">{% t "audit.get_plan" %}</a>
+          <a class="btn btn--ghost" href="{% url 'audit:page' %}">{% t "audit.restart" %}</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% include "partials/lead_form.html" %}
+{% endblock %}

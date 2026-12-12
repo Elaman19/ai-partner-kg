@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t "contact.title" %} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+{% include "partials/lead_form.html" %}
+{% endblock %}

@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t "audit.title" %} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container narrow">
+    <span class="eyebrow">{% t "nav.audit" %}</span>
+    <h1>{% t "audit.title" %}</h1>
+    <p class="lead-text">{% t "audit.subtitle" %}</p>
+    <form method="post" class="quiz">
+      {% csrf_token %}
+      {% for q in questions %}
+      <fieldset class="card quiz__q{% if q.errors %} has-error{% endif %}">
+        <legend><span class="quiz__n">{{ q.n }}/{{ questions|length }}</span> {{ q.label|tr }}</legend>
+        <div class="quiz__opts">
+          {% for o in q.options %}
+          <label class="opt">
+            <input type="{% if q.multi %}checkbox{% else %}radio{% endif %}" name="{{ q.key }}" value="{{ o.value }}"{% if o.checked %} checked{% endif %}{% if not q.multi %} required{% endif %}>
+            <span>{{ o.label|tr }}</span>
+          </label>
+          {% endfor %}
+        </div>
+        {% for e in q.errors %}<span class="field__error">{{ e }}</span>{% endfor %}
+      </fieldset>
+      {% endfor %}
+      <button class="btn btn--wide" type="submit">{% t "audit.submit" %}</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

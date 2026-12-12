@@ -1,0 +1,28 @@
+{% load i18n_tags %}
+<div class="chat card" data-chat data-url="{% url 'demo:chat' %}" data-csrf="{{ csrf_token }}"
+     data-error="{% t 'chat.error' %}" data-limit="{% t 'chat.limit' %}">
+  {% if scenarios|length > 1 %}
+  <div class="chat__tabs" role="tablist">
+    {% for s in scenarios %}
+    <button type="button" class="chat__tab{% if forloop.first %} is-active{% endif %}" data-scenario-tab="{{ s.slug }}">{{ s.icon }} {{ s.title|tr }}</button>
+    {% endfor %}
+  </div>
+  {% endif %}
+  {% for s in scenarios %}
+  <template data-scenario="{{ s.slug }}" data-business="{{ s.business }}" data-icon="{{ s.icon }}" data-greeting="{{ s.greeting|tr }}">
+    {% for ex in s.examples|tr %}<button type="button" class="chip" data-example>{{ ex }}</button>{% endfor %}
+  </template>
+  {% endfor %}
+  <div class="chat__head">
+    <span class="chat__avatar" data-chat-icon></span>
+    <div><b data-chat-business></b><small>AI · online <span class="badge">{% t "chat.demo_label" %}</span></small></div>
+    <button type="button" class="chat__reset" data-chat-reset title="{% t 'chat.reset' %}">↺</button>
+  </div>
+  <div class="chat__log" data-chat-log aria-live="polite"></div>
+  <div class="chat__examples"><span class="muted">{% t "chat.hint" %}</span> <span data-chat-examples></span></div>
+  <form class="chat__form" data-chat-form>
+    <input type="text" maxlength="1000" placeholder="{% t 'chat.placeholder' %}" data-chat-input required autocomplete="off">
+    <button class="btn" type="submit" aria-label="{% t 'chat.send' %}">➤</button>
+  </form>
+  <a class="chat__cta" href="#lead">{% t "cta.want_same" %} →</a>
+</div>

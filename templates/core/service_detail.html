@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{{ service.title|tr }} — {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ service.short|tr }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <a class="back" href="{% url 'core:home' %}#services">← {% t "nav.services" %}</a>
+    <div class="page-hero__icon">{{ service.icon }}</div>
+    <h1>{{ service.title|tr }}</h1>
+    <p class="lead-text">{{ service.short|tr }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container two-col">
+    <div class="card">
+      <h2>{% t "service.what" %}</h2>
+      <ul class="ticks">{% for b in service.bullets %}<li>{{ b|tr }}</li>{% endfor %}</ul>
+    </div>
+    <div class="stack">
+      <div class="card"><h3>{% t "service.for" %}</h3><p>{{ service.for_whom|tr }}</p></div>
+      <div class="card"><h3>{% t "service.price" %}</h3><p class="price__value price__value--small">{{ service.price|tr }}</p><p class="muted">{% t "pricing.note" %}</p></div>
+      <a class="btn btn--wide" href="#lead">{% t "cta.lead" %}</a>
+      {% if service.slug == "assistant" %}<a class="btn btn--ghost btn--wide" href="{% url 'demo:page' %}">{% t "cta.demo" %}</a>{% endif %}
+    </div>
+  </div>
+</section>
+<section class="section section--alt">
+  <div class="container">
+    <h2 class="section__title">{% t "service.other" %}</h2>
+    <div class="grid grid--4">
+      {% for s in others|slice:":4" %}
+      <a class="card card--link" href="{% url 'core:service' s.slug %}"><div class="card__icon">{{ s.icon }}</div><h3>{{ s.title|tr }}</h3><p>{{ s.short|tr }}</p></a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% include "partials/lead_form.html" %}
+{% endblock %}

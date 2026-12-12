@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t "thanks.title" %} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container center narrow">
+    <div class="page-hero__icon">✅</div>
+    <h1>{% t "thanks.title" %}</h1>
+    <p class="lead-text">{% t "thanks.text" %}</p>
+    <div class="hero__actions center-row">
+      {% if CONTACT_WHATSAPP %}<a class="btn" href="https://wa.me/{{ CONTACT_WHATSAPP }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+      {% if CONTACT_TELEGRAM %}<a class="btn btn--ghost" href="https://t.me/{{ CONTACT_TELEGRAM }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+    </div>
+    <p><a href="{% url 'core:home' %}">{% t "thanks.back" %}</a></p>
+  </div>
+</section>
+{% endblock %}

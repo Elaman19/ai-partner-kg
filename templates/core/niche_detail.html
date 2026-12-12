@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{{ niche.title|tr }} — {{ SITE_NAME }}{% endblock %}
+{% block description %}{{ niche.short|tr }}{% endblock %}
+{% block content %}
+<section class="page-hero">
+  <div class="container">
+    <a class="back" href="{% url 'core:home' %}#niches">← {% t "nav.niches" %}</a>
+    <div class="page-hero__icon">{{ niche.icon }}</div>
+    <h1>{{ niche.title|tr }}</h1>
+    <p class="lead-text">{{ niche.short|tr }}</p>
+  </div>
+</section>
+<section class="section">
+  <div class="container grid grid--3">
+    <div class="card"><h3>{% t "niche.pains" %}</h3><ul class="crosses">{% for p in niche.pains %}<li>{{ p|tr }}</li>{% endfor %}</ul></div>
+    <div class="card"><h3>{% t "niche.solutions" %}</h3><ul class="ticks">{% for s in niche.solutions %}<li>{{ s|tr }}</li>{% endfor %}</ul></div>
+    <div class="card card--featured"><h3>{% t "niche.result" %}</h3><p>{{ niche.result|tr }}</p><a class="btn btn--wide" href="{% url 'audit:page' %}">{% t "cta.audit" %}</a></div>
+  </div>
+</section>
+<section class="section section--alt">
+  <div class="container demo-block">
+    <div>
+      <h2 class="section__title section__title--left">{% t "niche.try" %}</h2>
+      <p class="section__subtitle section__subtitle--left">{% t "demo.subtitle" %}</p>
+    </div>
+    {% include "partials/demo_chat.html" %}
+  </div>
+</section>
+{% include "partials/lead_form.html" %}
+{% endblock %}

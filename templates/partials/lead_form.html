@@ -1,0 +1,30 @@
+{% load i18n_tags %}
+<section class="section section--lead" id="lead">
+  <div class="container lead">
+    <div class="lead__text">
+      <h2>{% t "form.title" %}</h2>
+      <p>{% t "form.subtitle" %}</p>
+      <div class="lead__contacts">
+        {% if CONTACT_WHATSAPP %}<a class="chip" href="https://wa.me/{{ CONTACT_WHATSAPP }}" target="_blank" rel="noopener">WhatsApp</a>{% endif %}
+        {% if CONTACT_TELEGRAM %}<a class="chip" href="https://t.me/{{ CONTACT_TELEGRAM }}" target="_blank" rel="noopener">Telegram</a>{% endif %}
+        {% if CONTACT_PHONE %}<a class="chip" href="tel:{{ CONTACT_PHONE|cut:' ' }}">{{ CONTACT_PHONE }}</a>{% endif %}
+      </div>
+    </div>
+    <form class="card form" method="post" action="{% url 'leads:contact' %}" data-utm>
+      {% csrf_token %}
+      {% if lead_form.non_field_errors or lead_form.errors %}<p class="form__error">{% t "form.errors" %}</p>{% endif %}
+      {{ lead_form.source }}
+      <div class="hp" aria-hidden="true">{{ lead_form.website }}</div>
+      <label class="field">{{ lead_form.name.label }}{{ lead_form.name }}{% for e in lead_form.name.errors %}<span class="field__error">{{ e }}</span>{% endfor %}</label>
+      <label class="field">{{ lead_form.phone.label }}{{ lead_form.phone }}{% for e in lead_form.phone.errors %}<span class="field__error">{{ e }}</span>{% endfor %}</label>
+      <div class="field-row">
+        <label class="field">{{ lead_form.business.label }}{{ lead_form.business }}</label>
+        <label class="field">{{ lead_form.niche.label }}{{ lead_form.niche }}</label>
+      </div>
+      <label class="field">{{ lead_form.message.label }}{{ lead_form.message }}</label>
+      <label class="check">{{ lead_form.consent }} <span>{{ lead_form.consent.label }} — <a href="{% url 'core:privacy' %}" target="_blank">{% t "form.privacy" %}</a></span></label>
+      {% for e in lead_form.consent.errors %}<span class="field__error">{{ e }}</span>{% endfor %}
+      <button class="btn btn--wide" type="submit">{% t "form.submit" %}</button>
+    </form>
+  </div>
+</section>

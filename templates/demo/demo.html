@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block title %}{% t "demo.title" %} — {{ SITE_NAME }}{% endblock %}
+{% block content %}
+<section class="section">
+  <div class="container demo-block">
+    <div>
+      <span class="eyebrow">{% t "nav.demo" %}</span>
+      <h1>{% t "demo.title" %}</h1>
+      <p class="lead-text">{% t "demo.subtitle" %}</p>
+      <ul class="ticks">
+        <li>{% t "hero.point1" %}</li>
+        <li>{% t "hero.point2" %}</li>
+      </ul>
+      <a class="btn btn--ghost" href="{% url 'audit:page' %}">{% t "cta.audit" %}</a>
+    </div>
+    {% include "partials/demo_chat.html" %}
+  </div>
+</section>
+{% include "partials/lead_form.html" %}
+{% endblock %}

@@ -1,0 +1,132 @@
+{% extends "base.html" %}
+{% load i18n_tags %}
+{% block content %}
+<section class="hero">
+  <div class="container hero__grid">
+    <div>
+      <span class="eyebrow">{% t "hero.badge" %}</span>
+      <h1>{% t "hero.title" %}</h1>
+      <p class="lead-text">{% t "hero.subtitle" %}</p>
+      <ul class="ticks">
+        <li>{% t "hero.point1" %}</li>
+        <li>{% t "hero.point2" %}</li>
+        <li>{% t "hero.point3" %}</li>
+      </ul>
+      <div class="hero__actions">
+        <a class="btn" href="{% url 'audit:page' %}">{% t "cta.audit" %}</a>
+        <a class="btn btn--ghost" href="#demo">{% t "cta.demo" %}</a>
+      </div>
+    </div>
+    <div class="hero__mock" aria-hidden="true">
+      <div class="phone">
+        <div class="bubble bubble--in">{% if LANG == "ky" %}Саламатсызбы, тиш тазалоо канча турат?{% else %}Здравствуйте, сколько стоит чистка зубов?{% endif %}</div>
+        <div class="bubble bubble--out">{% if LANG == "ky" %}Саламатсызбы! Кесипкөй тазалоо 2 500 сом турат 😊 Эртең 11:00 же 15:30 бош. Жазып коёюнбу?{% else %}Здравствуйте! Профессиональная чистка — 2 500 сом 😊 Завтра свободно в 11:00 и 15:30. Записать вас?{% endif %}</div>
+        <div class="bubble bubble--in">{% if LANG == "ky" %}Ооба, 15:30{% else %}Да, на 15:30{% endif %}</div>
+        <div class="bubble bubble--out">{% if LANG == "ky" %}Сонун! Атыңызды жана телефон номериңизди жазып коюңузчу?{% else %}Отлично! Подскажите, пожалуйста, ваше имя и номер телефона?{% endif %}</div>
+        <span class="phone__time">00:47</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">{% t "pains.title" %}</h2>
+    <div class="grid grid--3">
+      <div class="card"><div class="card__icon">⏳</div><h3>{% t "pains.1.title" %}</h3><p>{% t "pains.1.text" %}</p></div>
+      <div class="card"><div class="card__icon">🔁</div><h3>{% t "pains.2.title" %}</h3><p>{% t "pains.2.text" %}</p></div>
+      <div class="card"><div class="card__icon">📉</div><h3>{% t "pains.3.title" %}</h3><p>{% t "pains.3.text" %}</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--alt" id="services">
+  <div class="container">
+    <h2 class="section__title">{% t "services.title" %}</h2>
+    <p class="section__subtitle">{% t "services.subtitle" %}</p>
+    <div class="grid grid--4">
+      {% for s in services %}
+      <a class="card card--link{% if s.featured %} card--featured{% endif %}" href="{% url 'core:service' s.slug %}">
+        <div class="card__icon">{{ s.icon }}</div>
+        <h3>{{ s.title|tr }}</h3>
+        <p>{{ s.short|tr }}</p>
+        <span class="card__more">{% t "cta.more" %} →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="demo">
+  <div class="container demo-block">
+    <div>
+      <h2 class="section__title section__title--left">{% t "demo.title" %}</h2>
+      <p class="section__subtitle section__subtitle--left">{% t "demo.subtitle" %}</p>
+    </div>
+    {% include "partials/demo_chat.html" %}
+  </div>
+</section>
+
+<section class="section section--alt" id="niches">
+  <div class="container">
+    <h2 class="section__title">{% t "niches.title" %}</h2>
+    <div class="grid grid--3">
+      {% for n in niches %}
+      <a class="card card--link" href="{% url 'core:niche' n.slug %}">
+        <div class="card__icon">{{ n.icon }}</div>
+        <h3>{{ n.title|tr }}</h3>
+        <p>{{ n.short|tr }}</p>
+        <span class="card__more">{% t "cta.more" %} →</span>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <h2 class="section__title">{% t "steps.title" %}</h2>
+    <ol class="steps">
+      {% for step in steps %}
+      <li class="steps__item"><span class="steps__n">{{ forloop.counter }}</span><h3>{{ step.title|tr }}</h3><p>{{ step.text|tr }}</p></li>
+      {% endfor %}
+    </ol>
+    <div class="center"><a class="btn" href="{% url 'audit:page' %}">{% t "cta.audit" %}</a></div>
+  </div>
+</section>
+
+<section class="section section--alt" id="pricing">
+  <div class="container">
+    <h2 class="section__title">{% t "pricing.title" %}</h2>
+    <div class="grid grid--3">
+      {% for p in packages %}
+      <div class="card price{% if p.featured %} price--featured{% endif %}">
+        <h3>{{ p.name|tr }}</h3>
+        <div class="price__value">{{ p.price|tr }}</div>
+        <div class="price__monthly">{{ p.monthly|tr }}</div>
+        <ul class="ticks">{% for f in p.features %}<li>{{ f|tr }}</li>{% endfor %}</ul>
+        <a class="btn {% if not p.featured %}btn--ghost{% endif %} btn--wide" href="#lead">{% t "cta.lead" %}</a>
+      </div>
+      {% endfor %}
+    </div>
+    <p class="center muted">{% t "pricing.note" %}</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container two-col">
+    <div>
+      <h2 class="section__title section__title--left">{% t "why.title" %}</h2>
+      <ul class="ticks ticks--big">{% for w in why %}<li>{{ w|tr }}</li>{% endfor %}</ul>
+    </div>
+    <div>
+      <h2 class="section__title section__title--left">{% t "faq.title" %}</h2>
+      {% for item in faq %}
+      <details class="faq"><summary>{{ item.q|tr }}</summary><p>{{ item.a|tr }}</p></details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+{% include "partials/lead_form.html" %}
+{% endblock %}
